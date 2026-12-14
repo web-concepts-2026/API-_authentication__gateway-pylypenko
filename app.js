@@ -4,6 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {signToken} from './jwt.js';
 
+import {gatewayRoutes} from './gateway.js';
+
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export function buildApp() {
@@ -22,5 +25,7 @@ app.post('/auth', async (request, reply)=> {
     const token =signToken({login, iat: now, exp:now+ 15 * 60},  process.env.JWT_SECRET);
 return { token };
 });
+
+app.register(gatewayRoutes, { prefix: '/api'});
     return app;
 }
