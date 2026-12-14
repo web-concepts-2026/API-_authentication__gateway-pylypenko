@@ -9,8 +9,8 @@ import {gatewayRoutes} from './gateway.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export function buildApp() {
-    const app = Fastify({ logger: true });
+export function buildApp(options={}) {
+    const app = Fastify({ logger: true, ...options});
 
     app.register(fastifyStatic, {
         root: path.join(__dirname, 'public')
