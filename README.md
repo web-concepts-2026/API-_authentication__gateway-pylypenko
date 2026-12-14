@@ -1,3 +1,0 @@
-# API authentication & gateway
-
-Fastify server that serves a static page, issues JWT tokens and proxies the external API.
