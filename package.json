@@ -1,0 +1,23 @@
+{
+  "name": "api-authentication-gateway-pylypenko",
+  "version": "1.0.0",
+  "description": "Fastify API gateway with JWT authentication",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/web-concepts-2026/API-_authentication__gateway-pylypenko.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.9"
+  }
+}

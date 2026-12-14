@@ -1,0 +1,26 @@
+import Fastify from 'fastify';
+import fastifyStatic from '@fastify/static';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {signToken} from './jwt.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export function buildApp() {
+    const app = Fastify({ logger: true });
+
+    app.register(fastifyStatic, {
+        root: path.join(__dirname, 'public')
+    });
+app.post('/auth', async (request, reply)=> {
+    const {login, password}=request.body ?? {};
+    if (login!==process.env.AUTH_LOGIN || password !== process.env.AUTH_PASSWORD){
+        return reply.code(401).send({error: "Invalid login or password! "});
+
+    }
+    const now =Math.floor(Date.now()/1000);
+    const token =signToken({login, iat: now, exp:now+ 15 * 60},  process.env.JWT_SECRET);
+return { token };
+});
+    return app;
+}
